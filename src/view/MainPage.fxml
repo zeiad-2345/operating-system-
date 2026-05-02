@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="borderPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="1400.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.MainController">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: F1F5F9; -fx-border-color: CAD5E2;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="💻  SimOS">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Separator orientation="VERTICAL" prefHeight="16.0">
+               <HBox.margin>
+                  <Insets bottom="16.0" left="6.0" right="6.0" top="16.0" />
+               </HBox.margin>
+            </Separator>
+            <Label fx:id="clockLabel" style="-fx-background-color: #1D293D; -fx-background-radius: 4;" text="CLOCK: ----" textFill="#05df72">
+               <font>
+                  <Font name="Consolas" size="14.0" />
+               </font>
+               <padding>
+                  <Insets bottom="5.0" left="12.0" right="12.0" top="3.0" />
+               </padding>
+            </Label>
+            <Label text="ALG:">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="algLabel" text="&lt;Algorithm Name&gt;">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label text="QUANTUM:" />
+            <Label fx:id="quantumLabel" text="&lt;Quantum&gt;">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Separator orientation="VERTICAL" prefHeight="16.0">
+               <HBox.margin>
+                  <Insets bottom="16.0" left="6.0" right="6.0" top="16.0" />
+               </HBox.margin>
+            </Separator>
+            <Label fx:id="statusLabel" alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" style="-fx-background-color: #FEFCE8; -fx-background-radius: 4; -fx-border-color: #FFF085; -fx-border-radius: 4;" text="&lt;Status&gt;" textAlignment="CENTER" textFill="#894b00" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <padding>
+                  <Insets bottom="4.0" top="4.0" />
+               </padding>
+               <effect>
+                  <DropShadow height="3.0" offsetY="1.0" radius="1.0" width="3.0">
+                     <color>
+                        <Color opacity="0.10000000149011612" />
+                     </color>
+                  </DropShadow>
+               </effect>
+            </Label>
+            <Separator orientation="VERTICAL" prefHeight="16.0">
+               <HBox.margin>
+                  <Insets bottom="16.0" left="6.0" right="6.0" top="16.0" />
+               </HBox.margin>
+            </Separator>
+            <Button fx:id="startButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onStart" style="-fx-background-color: #FFFFFF; -fx-background-radius: 4; -fx-border-color: CAD5E2; -fx-border-radius: 4; -fx-background-insets: 0;" text="▶ Start" textAlignment="CENTER" textFill="#00a63e">
+               <font>
+                  <Font size="16.0" />
+               </font>
+               <effect>
+                  <DropShadow height="3.0" offsetY="1.0" radius="1.0" width="3.0">
+                     <color>
+                        <Color opacity="0.10000000149011612" />
+                     </color>
+                  </DropShadow>
+               </effect>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor></Button>
+            <Button fx:id="pauseButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onPause" style="-fx-background-color: #FFFFFF; -fx-background-radius: 4; -fx-border-color: CAD5E2; -fx-border-radius: 4; -fx-background-insets: 0;" text="⏸ Pause" textAlignment="CENTER" textFill="#f54900">
+               <font>
+                  <Font size="16.0" />
+               </font>
+               <effect>
+                  <DropShadow height="3.0" offsetY="1.0" radius="1.0" width="3.0">
+                     <color>
+                        <Color opacity="0.10000000149011612" />
+                     </color>
+                  </DropShadow>
+               </effect>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="stepButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onStep" style="-fx-background-color: #FFFFFF; -fx-background-radius: 4; -fx-border-color: CAD5E2; -fx-border-radius: 4; -fx-background-insets: 0;" text="⏭  Step" textAlignment="CENTER" textFill="#155dfc">
+               <font>
+                  <Font size="16.0" />
+               </font>
+               <effect>
+                  <DropShadow height="3.0" offsetY="1.0" radius="1.0" width="3.0">
+                     <color>
+                        <Color opacity="0.10000000149011612" />
+                     </color>
+                  </DropShadow>
+               </effect>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="resetButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onReset" style="-fx-background-color: #FFFFFF; -fx-background-radius: 4; -fx-border-color: CAD5E2; -fx-border-radius: 4; -fx-background-insets: 0;" text="🔄 Reset" textAlignment="CENTER" textFill="#e7000b">
+               <font>
+                  <Font size="16.0" />
+               </font>
+               <effect>
+                  <DropShadow height="3.0" offsetY="1.0" radius="1.0" width="3.0">
+                     <color>
+                        <Color opacity="0.10000000149011612" />
+                     </color>
+                  </DropShadow>
+               </effect>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+         </children>
+         <padding>
+            <Insets left="16.0" right="16.0" />
+         </padding>
+      </HBox>
+   </top>
+   <left>
+      <VBox prefHeight="200.0" prefWidth="255.0" style="-fx-background-color: F1F5F9; -fx-border-color: CAD5E2; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
+         <children>
+            <Label maxWidth="1.7976931348623157E308" style="-fx-background-color: E2E8F0; -fx-border-color: CAD5E2; -fx-border-width: 0 0 1 0;" text=" Queues Overview" textFill="#314158">
+               <padding>
+                  <Insets bottom="7.0" left="8.0" top="7.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxWidth="1.7976931348623157E308" stylesheets="@style.css" VBox.vgrow="ALWAYS">
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <content>
+                  <VBox alignment="CENTER_LEFT" spacing="4.0">
+                     <children>
+                        <Label text="READY QUEUE" textFill="#62748e">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Label>
+                        <VBox fx:id="readyQueueBox" prefWidth="100.0" spacing="6.0">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </VBox>
+                        <Label text="BLOCKED QUEUE" textFill="#62748e">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="8.0" />
+                           </VBox.margin>
+                        </Label>
+                        <VBox fx:id="blockedQueueBox" prefWidth="100.0" spacing="6.0" />
+                        <Label text="FINISHED" textFill="#62748e">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="8.0" />
+                           </VBox.margin>
+                        </Label>
+                        <VBox fx:id="finishedQueueBox" prefWidth="100.0" spacing="6.0" />
+                     </children>
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </VBox>
+   </left>
+   <right>
+      <VBox prefHeight="200.0" prefWidth="288.0" style="-fx-background-color: F8FAFC; -fx-border-color: CAD5E2; -fx-border-width: 0 0 0 1;" BorderPane.alignment="CENTER">
+         <children>
+            <Label maxWidth="1.7976931348623157E308" style="-fx-background-color: E2E8F0; -fx-border-color: CAD5E2; -fx-border-width: 0 0 1 0;" text="Hardware &amp; Mutexes" textFill="#314158">
+               <padding>
+                  <Insets bottom="7.0" left="8.0" top="7.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label text="RESOURCES (MUTEX)" textFill="#62748e">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="12.0" />
+               </VBox.margin>
+            </Label>
+            <VBox prefWidth="100.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 4; -fx-border-color: CAD5E2; -fx-border-radius: 4;">
+               <children>
+                  <HBox prefHeight="10.0" prefWidth="200.0" style="-fx-background-color: F1F5F9; -fx-border-color: E2E8F0; -fx-border-width: 0 0 1 0;">
+                     <children>
+                        <Label text="FILE" textFill="#0a0a0a">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="fileStatusLabel" text="&lt;File Status&gt;" textFill="#e7000b">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
+                     </padding>
+                  </HBox>
+                  <HBox prefHeight="10.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Owner:" textFill="#62748e" />
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="fileOwnerLabel" text="&lt;File Owner&gt;" textFill="#1d293d">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets left="12.0" right="12.0" top="8.0" />
+                     </padding>
+                  </HBox>
+                  <HBox prefHeight="10.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Wait Queue:" textFill="#62748e" />
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="fileWaitQueueLabel" text="&lt;File Wait Queue&gt;" textFill="#90a1b9" wrapText="true">
+                           <font>
+                              <Font name="System Italic" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+                     </padding>
+                  </HBox>
+               </children>
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="8.0" />
+               </VBox.margin>
+            </VBox>
+            <VBox prefWidth="100.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 4; -fx-border-color: CAD5E2; -fx-border-radius: 4;">
+               <children>
+                  <HBox prefHeight="10.0" prefWidth="200.0" style="-fx-background-color: F1F5F9; -fx-border-color: E2E8F0; -fx-border-width: 0 0 1 0;">
+                     <children>
+                        <Label text="USER_INPUT" textFill="#0a0a0a">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="userInputStatusLabel" text="&lt;User Input Status&gt;" textFill="#00a63e">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
+                     </padding>
+                  </HBox>
+                  <HBox prefHeight="10.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Owner:" textFill="#62748e" />
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="userInputOwnerLabel" text="&lt;User Input Status&gt;" textFill="#90a1b9">
+                           <font>
+                              <Font name="System Italic" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets left="12.0" right="12.0" top="8.0" />
+                     </padding>
+                  </HBox>
+                  <HBox prefHeight="10.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Wait Queue:" textFill="#62748e" />
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="userInputWaitQueueLabel" text="&lt;User Input Wait Queue" textFill="#90a1b9" wrapText="true">
+                           <font>
+                              <Font name="System Italic" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+                     </padding>
+                  </HBox>
+               </children>
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="8.0" />
+               </VBox.margin>
+            </VBox>
+            <VBox prefWidth="100.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 4; -fx-border-color: CAD5E2; -fx-border-radius: 4;">
+               <children>
+                  <HBox prefHeight="10.0" prefWidth="200.0" style="-fx-background-color: F1F5F9; -fx-border-color: E2E8F0; -fx-border-width: 0 0 1 0;">
+                     <children>
+                        <Label text="USER_OUTPUT" textFill="#0a0a0a">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="userOutputStatusLabel" text="&lt;User Output Status&gt;" textFill="#e7000b">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
+                     </padding>
+                  </HBox>
+                  <HBox prefHeight="10.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Owner:" textFill="#62748e" />
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="userOutputOwnerLabel" text="&lt;User Output Owner&gt;" textFill="#1d293d">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets left="12.0" right="12.0" top="8.0" />
+                     </padding>
+                  </HBox>
+                  <HBox prefHeight="10.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Wait Queue:" textFill="#62748e" />
+                        <Region prefHeight="200.0" HBox.hgrow="ALWAYS" />
+                        <Label fx:id="userOutputWaitQueueLabel" text="&lt;User Output Wait Queue&gt;" textFill="#90a1b9" wrapText="true">
+                           <font>
+                              <Font name="System Italic" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+                     </padding>
+                  </HBox>
+               </children>
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="8.0" />
+               </VBox.margin>
+            </VBox>
+            <Label text="DISK / SWAP AREA" textFill="#62748e">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="12.0" />
+               </VBox.margin>
+            </Label>
+            <VBox prefWidth="100.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 4; -fx-border-color: CAD5E2; -fx-border-radius: 4;">
+               <VBox.margin>
+                  <Insets left="12.0" right="12.0" top="8.0" />
+               </VBox.margin>
+               <children>
+                  <Label text="Processes on Disk:" textFill="#62748e">
+                     <VBox.margin>
+                        <Insets left="13.0" right="13.0" top="13.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="diskProcessesLabel" text="&lt;Disk Processes&gt;" textFill="#1d293d" wrapText="true">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="8.0" left="13.0" right="13.0" top="4.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets left="13.0" right="13.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <Label text="Last Swap Event:" textFill="#62748e">
+                     <VBox.margin>
+                        <Insets left="13.0" right="13.0" top="8.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox style="-fx-background-color: F8FAFC; -fx-border-color: F1F5F9; -fx-background-radius: 4; -fx-border-radius: 4;">
+                     <VBox.margin>
+                        <Insets bottom="13.0" left="13.0" right="13.0" top="4.0" />
+                     </VBox.margin>
+                     <children>
+                        <Label fx:id="lastSwapEventLabel" text="&lt;Last Swap Event&gt;" textFill="#314158" wrapText="true">
+                           <font>
+                              <Font name="Consolas" size="10.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+         </children></VBox>
+   </right>
+   <bottom>
+      <HBox prefHeight="254.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: E2E8F0; -fx-border-color: CAD5E2; -fx-border-width: 1 0 1 0;">
+                     <children>
+                        <Label text="Physical Memory View" textFill="#314158">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                        <Label text="40 Blocks" textFill="#62748e" />
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <padding>
+                        <Insets bottom="6.0" left="8.0" right="8.0" top="6.0" />
+                     </padding>
+                  </HBox>
+                  <TableView fx:id="memoryTableView" prefHeight="200.0" prefWidth="200.0" stylesheets="@style.css">
+                    <columns>
+                      <TableColumn fx:id="addressColumn" prefWidth="75.0" text="Address" />
+                      <TableColumn fx:id="keyColumn" prefWidth="75.0" text="Key" />
+                        <TableColumn fx:id="valueColumn" prefWidth="75.0" text="Value / Data" />
+                        <TableColumn fx:id="processIdColumn" prefWidth="75.0" text="PID" />
+                        <TableColumn fx:id="typeColumn" prefWidth="75.0" text="Type" />
+                    </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+            <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-border-color: CAD5E2; -fx-border-width: 0 0 0 1;" HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox prefHeight="20.0" prefWidth="200.0" style="-fx-background-color: E2E8F0; -fx-border-color: CAD5E2; -fx-border-width: 1 0 1 0;">
+                     <children>
+                        <Label text="Process Control Block (PCB) Overview" textFill="#314158">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets bottom="6.0" left="8.0" right="8.0" top="6.0" />
+                     </padding>
+                  </HBox>
+                  <TableView fx:id="pcbTableView" prefHeight="200.0" prefWidth="200.0" stylesheets="@style.css">
+                    <columns>
+                      <TableColumn fx:id="pcbProcessIdColumn" prefWidth="75.0" text="PID" />
+                      <TableColumn fx:id="stateColumn" prefWidth="75.0" text="State" />
+                        <TableColumn fx:id="pcColumn" prefWidth="75.0" text="PC" />
+                        <TableColumn fx:id="inMemoryColumn" prefWidth="75.0" text="In Mem?" />
+                        <TableColumn fx:id="arrivalColumn" prefWidth="75.0" text="Arrival" />
+                    </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="CURRENT PROCESS" textFill="#62748e">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="16.0" right="16.0" top="16.0" />
+               </VBox.margin>
+            </Label>
+            <VBox style="-fx-background-color: #F1F5F9; -fx-border-color: #90A1B9; -fx-border-width: 2; -fx-background-radius: 10; -fx-border-radius: 10;">
+               <VBox.margin>
+                  <Insets left="16.0" right="16.0" top="12.0" />
+               </VBox.margin>
+               <children>
+                  <HBox prefWidth="200.0">
+                     <children>
+                        <VBox>
+                           <children>
+                              <Label fx:id="curProcessLabel" text="&lt;Process ID&gt;" textFill="#1d293d">
+                                 <font>
+                                    <Font name="System Bold" size="30.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="curProcessStateLabel" text="State: &lt;Process State&gt;" textFill="#45556c">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                           <padding>
+                              <Insets left="18.0" />
+                           </padding>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <VBox alignment="TOP_RIGHT" style="-fx-background-color: #FFFFFF; -fx-border-color: #CAD5E2; -fx-border-radius: 4; -fx-background-radius: 4;">
+                           <children>
+                              <Label text="PROGRAM COUNTER" textFill="#62748e">
+                                 <font>
+                                    <Font name="Consolas" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="curProgramCounterLabel" alignment="CENTER_RIGHT" text="&lt;Program Counter&gt;">
+                                 <font>
+                                    <Font name="Consolas Bold" size="24.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                           <padding>
+                              <Insets bottom="9.0" left="9.0" right="9.0" top="9.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets right="18.0" />
+                           </HBox.margin>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="18.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" style="-fx-border-color: #CAD5E2; -fx-border-width: 1 0 0 0;">
+                     <children>
+                        <Label text="Instruction: " textFill="#314158">
+                           <font>
+                              <Font name="Consolas Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="curInstructionLabel" style="-fx-background-color: #FFFFFF; -fx-border-color: #CAD5E2; -fx-background-radius: 4; -fx-border-radius: 4;" text="&lt;Process Instruction&gt;" textFill="#1d293d">
+                           <font>
+                              <Font name="Consolas" size="14.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets />
+                           </HBox.margin>
+                           <padding>
+                              <Insets bottom="2.0" left="8.0" right="8.0" top="2.0" />
+                           </padding>
+                        </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="18.0" left="18.0" right="18.0" top="16.0" />
+                     </VBox.margin>
+                     <padding>
+                        <Insets bottom="8.0" top="8.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+            <Label maxWidth="1.7976931348623157E308" style="-fx-background-color: #F1F5F9; -fx-border-color: #CAD5E2; -fx-border-width: 1 0 1 0;" text="System Event Logs" textFill="#314158">
+               <padding>
+                  <Insets bottom="7.0" left="8.0" top="7.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="16.0" />
+               </VBox.margin>
+            </Label>
+            <ScrollPane fx:id="eventLogScrollPane" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" vvalue="1.0" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox fx:id="eventLogBox" style="-fx-background-color: #1E1E1E;">
+                     <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                     </padding>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
